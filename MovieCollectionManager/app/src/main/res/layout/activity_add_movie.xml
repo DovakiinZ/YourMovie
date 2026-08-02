@@ -11,6 +11,58 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- ===== Online search (TMDB) ===== -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Search online (TMDB)"
+            android:textColor="@color/textPrimary"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etOnlineSearch"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="Type a title to auto-fill..."
+                android:autofillHints="none"
+                android:inputType="text"
+                android:padding="12dp"
+                android:background="@drawable/rounded_field" />
+
+            <Button
+                android:id="@+id/btnSearchOnline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Search"
+                android:textColor="@android:color/white"
+                android:backgroundTint="@color/accent" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/ivPosterPreview"
+            android:layout_width="140dp"
+            android:layout_height="210dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:contentDescription="Selected poster"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="#DDDDDD" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

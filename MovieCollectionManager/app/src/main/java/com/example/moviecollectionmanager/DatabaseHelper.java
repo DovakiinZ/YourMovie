@@ -22,7 +22,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "movies.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
 
     public static final String TABLE_MOVIES = "movies";
     public static final String COLUMN_ID = "id";
@@ -31,6 +31,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_YEAR = "year";
     public static final String COLUMN_RATING = "rating";
     public static final String COLUMN_DESCRIPTION = "description";
+    public static final String COLUMN_POSTER_URL = "poster_url";
     public static final String COLUMN_FAVORITE = "favorite";
 
     public DatabaseHelper(Context context) {
@@ -46,6 +47,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 COLUMN_YEAR + " INTEGER, " +
                 COLUMN_RATING + " REAL, " +
                 COLUMN_DESCRIPTION + " TEXT, " +
+                COLUMN_POSTER_URL + " TEXT, " +
                 COLUMN_FAVORITE + " INTEGER DEFAULT 0" +
                 ");";
         db.execSQL(createTable);
@@ -66,6 +68,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_YEAR, movie.getYear());
         values.put(COLUMN_RATING, movie.getRating());
         values.put(COLUMN_DESCRIPTION, movie.getDescription());
+        values.put(COLUMN_POSTER_URL, movie.getPosterUrl());
         values.put(COLUMN_FAVORITE, movie.isFavorite() ? 1 : 0);
         long id = db.insert(TABLE_MOVIES, null, values);
         db.close();
@@ -162,6 +165,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         movie.setYear(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_YEAR)));
         movie.setRating(cursor.getDouble(cursor.getColumnIndexOrThrow(COLUMN_RATING)));
         movie.setDescription(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_DESCRIPTION)));
+        movie.setPosterUrl(cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_POSTER_URL)));
         movie.setFavorite(cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_FAVORITE)) == 1);
         return movie;
     }

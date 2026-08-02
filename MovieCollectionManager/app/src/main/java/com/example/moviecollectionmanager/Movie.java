@@ -12,17 +12,20 @@ public class Movie {
     private int year;
     private double rating;
     private String description;
+    private String posterUrl;
     private boolean favorite;
 
     public Movie() {
     }
 
-    public Movie(String title, String genre, int year, double rating, String description, boolean favorite) {
+    public Movie(String title, String genre, int year, double rating, String description,
+                 String posterUrl, boolean favorite) {
         this.title = title;
         this.genre = genre;
         this.year = year;
         this.rating = rating;
         this.description = description;
+        this.posterUrl = posterUrl;
         this.favorite = favorite;
     }
 
@@ -72,6 +75,14 @@ public class Movie {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getPosterUrl() {
+        return posterUrl;
+    }
+
+    public void setPosterUrl(String posterUrl) {
+        this.posterUrl = posterUrl;
     }
 
     public boolean isFavorite() {

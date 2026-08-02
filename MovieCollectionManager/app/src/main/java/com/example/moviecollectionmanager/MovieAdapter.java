@@ -4,10 +4,13 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +56,13 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
                 ? "Unknown genre" : movie.getGenre());
         holder.year.setText(movie.getYear() > 0 ? String.valueOf(movie.getYear()) : "—");
         holder.rating.setText(String.format(Locale.getDefault(), "★ %.1f", movie.getRating()));
+
+        Glide.with(context)
+                .load(movie.getPosterUrl())
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
+                .into(holder.poster);
+
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onMovieClick(movie);
@@ -66,6 +76,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
     }
 
     static class MovieViewHolder extends RecyclerView.ViewHolder {
+        final ImageView poster;
         final TextView title;
         final TextView genre;
         final TextView year;
@@ -73,6 +84,7 @@ public class MovieAdapter extends RecyclerView.Adapter<MovieAdapter.MovieViewHol
 
         MovieViewHolder(@NonNull View itemView) {
             super(itemView);
+            poster = itemView.findViewById(R.id.moviePoster);
             title = itemView.findViewById(R.id.movieTitle);
             genre = itemView.findViewById(R.id.movieGenre);
             year = itemView.findViewById(R.id.movieYear);

@@ -2,10 +2,13 @@ package com.example.moviecollectionmanager;
 
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.bumptech.glide.Glide;
 
 import java.util.Locale;
 
@@ -40,6 +43,13 @@ public class MovieDetailsActivity extends AppCompatActivity
             finish();
             return;
         }
+
+        ImageView ivPoster = findViewById(R.id.ivPoster);
+        Glide.with(this)
+                .load(movie.getPosterUrl())
+                .placeholder(R.drawable.poster_placeholder)
+                .error(R.drawable.poster_placeholder)
+                .into(ivPoster);
 
         TextView tvTitle = findViewById(R.id.tvTitle);
         TextView tvGenre = findViewById(R.id.tvGenre);
