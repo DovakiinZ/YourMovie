@@ -7,60 +7,61 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?android:attr/selectableItemBackground"
-    app:cardCornerRadius="10dp"
-    app:cardElevation="2dp">
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="0dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="8dp">
+        android:padding="10dp">
 
         <ImageView
-            android:id="@+id/resultPoster"
-            android:layout_width="60dp"
-            android:layout_height="90dp"
-            android:contentDescription="Movie poster"
+            android:id="@+id/listCover"
+            android:layout_width="48dp"
+            android:layout_height="66dp"
+            android:background="@color/surfaceVariant"
+            android:contentDescription="List cover"
             android:scaleType="centerCrop"
             android:src="@drawable/poster_placeholder" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_vertical"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/resultTitle"
+                android:id="@+id/listName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:maxLines="2"
                 android:ellipsize="end"
-                android:text="Title"
+                android:maxLines="1"
+                android:text="List name"
                 android:textColor="@color/textPrimary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/resultYear"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Year"
-                android:textColor="@color/textSecondary"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/resultRating"
+                android:id="@+id/listCount"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="★ 0.0"
-                android:textColor="@color/accent"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:text="0 films"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp" />
         </LinearLayout>
+
+        <ImageView
+            android:id="@+id/listDelete"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:contentDescription="Delete list"
+            android:padding="8dp"
+            android:src="@drawable/ic_delete"
+            app:tint="@color/textMuted" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>

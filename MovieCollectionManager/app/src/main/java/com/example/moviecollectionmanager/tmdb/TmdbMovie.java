@@ -1,5 +1,6 @@
 package com.example.moviecollectionmanager.tmdb;
 
+import com.example.moviecollectionmanager.Movie;
 import com.google.gson.annotations.SerializedName;
 
 import java.util.List;
@@ -59,5 +60,13 @@ public class TmdbMovie {
             return GenreMap.nameFor(genreIds.get(0));
         }
         return "";
+    }
+
+    /** Converts this TMDB result into the app's Movie model (id = 0, not yet saved). */
+    public Movie toMovie() {
+        Movie m = new Movie(title, getPrimaryGenre(), getYear(), voteAverage, overview,
+                getPosterUrl(), false);
+        m.setTmdbId(id);
+        return m;
     }
 }

@@ -6,7 +6,6 @@ import retrofit2.http.Query;
 
 /**
  * Retrofit interface for the TMDB (The Movie Database) v3 REST API.
- * Docs: https://developer.themoviedb.org/reference/search-movie
  */
 public interface TmdbApi {
 
@@ -14,4 +13,13 @@ public interface TmdbApi {
     Call<TmdbResponse> searchMovies(
             @Query("api_key") String apiKey,
             @Query("query") String query);
+
+    @GET("movie/now_playing")
+    Call<TmdbResponse> nowPlaying(@Query("api_key") String apiKey);
+
+    @GET("movie/popular")
+    Call<TmdbResponse> popular(@Query("api_key") String apiKey);
+
+    @GET("movie/top_rated")
+    Call<TmdbResponse> topRated(@Query("api_key") String apiKey);
 }

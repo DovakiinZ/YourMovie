@@ -1,7 +1,6 @@
 package com.example.moviecollectionmanager;
 
 import android.os.Bundle;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -9,100 +8,73 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.Locale;
 
 /**
- * Screen that shows the full details of one movie.
- * Allows toggling favorite status and deleting the movie
- * (delete is confirmed through a DialogFragment).
+ * Movie details screen. Receives a Movie via the "movie" Serializable extra.
+ * Lets the user favorite the film (★) or add it to a custom list (+).
  */
-public class MovieDetailsActivity extends AppCompatActivity
-        implements DeleteConfirmationDialog.DeleteDialogListener {
+public class MovieDetailsActivity extends AppCompatActivity {
 
-    private DatabaseHelper dbHelper;
+    private DatabaseHelper db;
     private Movie movie;
-    private Button btnFavorite;
+    private MaterialButton btnFavorite;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_movie_details);
 
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().setTitle("Movie Details");
-            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        }
-
-        dbHelper = new DatabaseHelper(this);
-        int movieId = getIntent().getIntExtra("movie_id", -1);
-        movie = dbHelper.getMovie(movieId);
-
+        db = new DatabaseHelper(this);
+        movie = (Movie) getIntent().getSerializableExtra("movie");
         if (movie == null) {
             Toast.makeText(this, "Movie not found", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        ImageView ivPoster = findViewById(R.id.ivPoster);
+        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+
+        ImageView poster = findViewById(R.id.ivPoster);
         Glide.with(this)
                 .load(movie.getPosterUrl())
                 .placeholder(R.drawable.poster_placeholder)
                 .error(R.drawable.poster_placeholder)
-                .into(ivPoster);
+                .into(poster);
 
-        TextView tvTitle = findViewById(R.id.tvTitle);
-        TextView tvGenre = findViewById(R.id.tvGenre);
-        TextView tvYear = findViewById(R.id.tvYear);
-        TextView tvRating = findViewById(R.id.tvRating);
-        TextView tvDescription = findViewById(R.id.tvDescription);
+        ((TextView) findViewById(R.id.tvTitle)).setText(movie.getTitle());
 
-        tvTitle.setText(movie.getTitle());
-        tvGenre.setText("Genre: " + (movie.getGenre() == null || movie.getGenre().isEmpty()
-                ? "Unknown" : movie.getGenre()));
-        tvYear.setText("Year: " + (movie.getYear() > 0 ? String.valueOf(movie.getYear()) : "—"));
-        tvRating.setText(String.format(Locale.getDefault(), "Rating: %.1f / 10", movie.getRating()));
-        tvDescription.setText(movie.getDescription() == null || movie.getDescription().isEmpty()
-                ? "No description provided." : movie.getDescription());
+        String genre = (movie.getGenre() == null || movie.getGenre().isEmpty())
+                ? "Unknown" : movie.getGenre();
+        String year = movie.getYear() > 0 ? String.valueOf(movie.getYear()) : "—";
+        ((TextView) findViewById(R.id.tvMeta)).setText(year + " · " + genre);
+
+        ((TextView) findViewById(R.id.tvRating))
+                .setText(String.format(Locale.getDefault(), "★ %.1f / 10", movie.getRating()));
+
+        String overview = (movie.getDescription() == null || movie.getDescription().isEmpty())
+                ? "No overview available." : movie.getDescription();
+        ((TextView) findViewById(R.id.tvOverview)).setText(overview);
 
         btnFavorite = findViewById(R.id.btnFavorite);
         updateFavoriteButton();
-        btnFavorite.setOnClickListener(v -> toggleFavorite());
+        btnFavorite.setOnClickListener(v -> {
+            boolean nowFav = db.toggleFavorite(movie);
+            updateFavoriteButton();
+            Toast.makeText(this, nowFav ? "Added to favorites" : "Removed from favorites",
+                    Toast.LENGTH_SHORT).show();
+        });
 
-        Button btnDelete = findViewById(R.id.btnDelete);
-        btnDelete.setOnClickListener(v -> showDeleteDialog());
+        MaterialButton btnAddList = findViewById(R.id.btnAddList);
+        btnAddList.setOnClickListener(v ->
+                AddToListDialog.newInstance(movie).show(getSupportFragmentManager(), "addToList"));
     }
 
     private void updateFavoriteButton() {
-        btnFavorite.setText(movie.isFavorite() ? "★ Remove from Favorites" : "☆ Add to Favorites");
-    }
-
-    private void toggleFavorite() {
-        boolean newState = !movie.isFavorite();
-        dbHelper.updateFavorite(movie.getId(), newState);
-        movie.setFavorite(newState);
-        updateFavoriteButton();
-        Toast.makeText(this, newState ? "Added to favorites" : "Removed from favorites",
-                Toast.LENGTH_SHORT).show();
-    }
-
-    /** Shows the delete confirmation DialogFragment. */
-    private void showDeleteDialog() {
-        DeleteConfirmationDialog dialog = new DeleteConfirmationDialog();
-        dialog.show(getSupportFragmentManager(), "delete_confirmation");
-    }
-
-    /** Called back by the DialogFragment when the user confirms deletion (DELETE). */
-    @Override
-    public void onDeleteConfirmed() {
-        dbHelper.deleteMovie(movie.getId());
-        Toast.makeText(this, "Movie deleted", Toast.LENGTH_SHORT).show();
-        finish();
-    }
-
-    @Override
-    public boolean onSupportNavigateUp() {
-        finish();
-        return true;
+        boolean fav = db.isFavorite(movie);
+        btnFavorite.setText(fav ? "Favorited" : "Favorite");
+        btnFavorite.setIconResource(fav ? R.drawable.ic_star : R.drawable.ic_star_outline);
     }
 }

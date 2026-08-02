@@ -12,7 +12,7 @@
         android:theme="@style/Theme.MovieCollectionManager">
 
         <activity
-            android:name=".HomeActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -21,19 +21,14 @@
         </activity>
 
         <activity
-            android:name=".AddMovieActivity"
-            android:exported="false"
-            android:parentActivityName=".HomeActivity" />
-
-        <activity
             android:name=".MovieDetailsActivity"
             android:exported="false"
-            android:parentActivityName=".HomeActivity" />
+            android:parentActivityName=".MainActivity" />
 
         <activity
-            android:name=".FavoritesActivity"
+            android:name=".ListDetailActivity"
             android:exported="false"
-            android:parentActivityName=".HomeActivity" />
+            android:parentActivityName=".MainActivity" />
 
     </application>
 

@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#1565C0</color>
-    <color name="primaryDark">#0D47A1</color>
-    <color name="accent">#F9A825</color>
-    <color name="danger">#C62828</color>
-    <color name="background">#F4F5F7</color>
-    <color name="textPrimary">#1A1A1A</color>
-    <color name="textSecondary">#666666</color>
+    <!-- Letterboxd-inspired dark palette -->
+    <color name="bg">#14181C</color>
+    <color name="surface">#1B2228</color>
+    <color name="surfaceVariant">#2C3440</color>
+    <color name="stroke">#38434F</color>
+
+    <color name="green">#00E054</color>
+    <color name="orange">#FF8000</color>
+    <color name="blue">#40BCF4</color>
+
+    <color name="textPrimary">#FFFFFF</color>
+    <color name="textSecondary">#9AB</color>
+    <color name="textMuted">#678</color>
+
+    <color name="scrim">#99000000</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
 </resources>
