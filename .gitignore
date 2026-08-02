@@ -1,0 +1,13 @@
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android build artifacts (the app has its own .gitignore too)
+MovieCollectionManager/local.properties
+MovieCollectionManager/.gradle/
+MovieCollectionManager/build/
+MovieCollectionManager/app/build/
