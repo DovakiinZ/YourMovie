@@ -55,13 +55,6 @@ IT487/
 The online-search feature needs a free TMDB API key. The key is read from
 `local.properties` so it is **never committed to GitHub**.
 
-1. Create a free account at **https://www.themoviedb.org/** → *Settings → API* → request an **API Key (v3 auth)**.
-2. Open (or create) `MovieCollectionManager/local.properties` and add a line:
-
-   ```properties
-   TMDB_API_KEY=your_key_here
-   ```
-
 3. Rebuild the project. If the key is missing, the app still runs — you just add
    movies manually instead of searching online (no crash).
 
