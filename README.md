@@ -90,10 +90,11 @@ with **Glide**; the poster URL is stored in SQLite so saved movies keep their co
 
 | # | Name | Student ID | Role |
 |---|------|-----------|------|
-| 1 | *[Group Leader]* | *[ID]* | Team Lead + Database (SQLite) |
-| 2 | *[Name]* | *[ID]* | UI / Home screen (RecyclerView + CardView) |
-| 3 | Abdullah Alfayez | S23013086 | Add Movie feature |
-| 4 | Bassam Alassad | S230026538 | Details + Delete (DialogFragment) |
-| 5 | *[Name]* | *[ID]* | Search + QA / Documentation |
+| 1 | Abdulaziz Fahad Alqasem (Group Leader) | S180307797 | Team Lead + Database (SQLite); report compilation & cloud upload |
+| 2 | Ibrahim Alhussain | 2244045096 | UI / Home screen (RecyclerView + CardView) |
+| 3 | Abdullah Ali Alfayez | S230013086 | Add Movie feature + TMDB online search |
+| 4 | Bassam Mohammed Alasad | 230026538 | Movie Details + Delete (DialogFragment) + Favorites |
+| 5 | Salem Alhawar | S230024594 | Search feature + QA / Testing + documentation |
 
-> Note: course rules allow a **maximum of 4 members** — confirm your final group size.
+> ⚠️ **Note:** The course rules allow a **maximum of 4 members**, but this group has 5.
+> Confirm with the instructor or reduce to 4 before submitting.

@@ -9,13 +9,15 @@
 
 | # | Student Name | Student ID | Email | Role / Assigned Tasks |
 |---|--------------|-----------|-------|-----------------------|
-| 1 | *[Name] (Group Leader)* | *[ID]* | *[Email]* | Team lead; database design & SQLite implementation (Insert/Delete/Search/Select All); report compilation & submission; cloud upload |
-| 2 | *[Name]* | *[ID]* | *[Email]* | UI / Home screen design; RecyclerView + CardView (movie list) |
-| 3 | Abdullah Alfayez | S23013086 | *[Email]* | Add Movie feature (AddMovieActivity + form + Insert) |
-| 4 | Bassam Alassad | S230026538 | *[Email]* | Movie Details + Delete (DialogFragment confirmation) + Favorites |
-| 5 | *[Name]* | *[ID]* | *[Email]* | Search feature; testing / QA; screenshots & documentation |
+| 1 | Abdulaziz Fahad Alqasem (Group Leader) | S180307797 | *[Email]* | Team lead; database design & SQLite implementation (Insert/Delete/Search/Select All); report compilation & submission; cloud upload |
+| 2 | Ibrahim Alhussain | 2244045096 | *[Email]* | UI / Home screen design; RecyclerView + CardView (movie list) |
+| 3 | Abdullah Ali Alfayez | S230013086 | *[Email]* | Add Movie feature (AddMovieActivity + form + Insert) + TMDB online search |
+| 4 | Bassam Mohammed Alasad | 230026538 | *[Email]* | Movie Details + Delete (DialogFragment confirmation) + Favorites |
+| 5 | Salem Alhawar | S230024594 | *[Email]* | Search feature; testing / QA; screenshots & documentation |
 
-> **Note:** The project rules allow a **minimum of 3 and a maximum of 4** students per group. Please confirm the final group size before submission.
+> **⚠️ IMPORTANT:** The project rules allow a **minimum of 3 and a maximum of 4** students per group.
+> This group currently has **5 members**, which exceeds the limit. Please confirm with the instructor
+> or reduce the group to 4 members before submission.
 
 ---
 
