@@ -96,5 +96,3 @@ with **Glide**; the poster URL is stored in SQLite so saved movies keep their co
 | 4 | Bassam Mohammed Alasad | 230026538 | Movie Details + Delete (DialogFragment) + Favorites |
 | 5 | Salem Alhawar | S230024594 | Search feature + QA / Testing + documentation |
 
-> ⚠️ **Note:** The course rules allow a **maximum of 4 members**, but this group has 5.
-> Confirm with the instructor or reduce to 4 before submitting.
