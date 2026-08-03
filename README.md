@@ -39,9 +39,9 @@ IT487/
 
 | # | Name | Student ID | Role |
 |---|------|-----------|------|
-| 1 | Abdulaziz Fahad Alqasem (Group Leader) | S180307797 | Team Lead + Database (SQLite); report compilation & cloud upload |
+| 1 | Abdulaziz Fahad Alqasem  | S180307797 | Team Lead + Database (SQLite); report compilation & cloud upload |
 | 2 | Ibrahim Alhussain | 2244045096 | UI / Home screen (RecyclerView + CardView) |
 | 3 | Abdullah Ali Alfayez | S230013086 | Add Movie feature + TMDB online search |
-| 4 | Bassam Mohammed Alasad | 230026538 | Movie Details + Delete (DialogFragment) + Favorites |
+| 4 | Bassam Mohammed Alasad (Group Leader) | 230026538 | Movie Details + Delete (DialogFragment) + Favorites |
 | 5 | Salem Alhawar | S230024594 | Search feature + QA / Testing + documentation |
 
