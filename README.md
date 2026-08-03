@@ -11,9 +11,6 @@ with the required Android components: **RecyclerView**, **DialogFragment**, and 
 It also integrates the **TMDB (The Movie Database) API** so users can search for a
 movie online and auto-fill its details **and poster cover**, which are then saved
 into the local SQLite database.
-
----
-
 ## Repository structure
 
 ```
@@ -37,47 +34,6 @@ IT487/
     │       └── res/layout/ ...                   (CardView + all screen layouts)
     ├── build.gradle / settings.gradle
     └── ...
-```
-
-## How the rubric is met
-
-| Requirement | Where |
-|---|---|
-| **Features (≥3):** Add, Search, Delete, Display all, Movie details, Favorites | Add/Home/Details/Favorites activities |
-| **Activities (≥3):** Home, Add Movie, Movie Details, Favorites | `*Activity.java` |
-| **SQLite (≥2):** Insert, Delete, Search, Select All | `DatabaseHelper.java` |
-| **RecyclerView** | `activity_home.xml` + `MovieAdapter.java` |
-| **DialogFragment** | `DeleteConfirmationDialog.java` (delete confirmation) |
-| **CardView** | `item_movie.xml` (each movie is a card) |
-
-## TMDB API setup (required for online search / posters)
-
-The online-search feature needs a free TMDB API key. The key is read from
-`local.properties` so it is **never committed to GitHub**.
-
-3. Rebuild the project. If the key is missing, the app still runs — you just add
-   movies manually instead of searching online (no crash).
-
-Posters are fetched from `https://image.tmdb.org/t/p/w500/<poster_path>` and loaded
-with **Glide**; the poster URL is stored in SQLite so saved movies keep their cover.
-
-## Third-party libraries
-
-| Library | Purpose |
-|---|---|
-| Retrofit + Gson converter | Call the TMDB REST API and parse JSON |
-| Glide | Download and cache poster images into `ImageView`s |
-| AndroidX AppCompat / Material / RecyclerView / CardView | UI components |
-
-## How to build & run
-
-1. Open **Android Studio** → *Open* → select the `MovieCollectionManager` folder.
-2. Add your TMDB key to `local.properties` (see above).
-3. Let Gradle sync (it will download the Gradle wrapper and dependencies automatically).
-4. Choose an emulator or a connected device and press **Run ▶**.
-
-> Minimum SDK 24 (Android 7.0), target/compile SDK 34, written in Java.
-> Requires the **INTERNET** permission (declared in the manifest) for online search.
 
 ## Team
 
